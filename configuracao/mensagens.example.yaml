@@ -1,0 +1,99 @@
+# Modelos de mensagens com variacao combinatoria.
+# Copie para `configuracao/mensagens.yaml` e adapte para o seu mercado.
+#
+# Variaveis disponiveis no texto:
+#   {empresa}      - Nome fantasia ou razao social do lead
+#   {contato}      - Nome do contato (ou "pessoal" se vazio)
+#   {municipio}    - Cidade do lead
+#   {uf}           - Estado (UF)
+#   {segmento}     - Segmento / CNAE resumido
+#   {site}         - Site/dominio encontrado (quando houver)
+#   {diagnostico}  - Resumo legivel da lacuna encontrada (ex: "site sem HTTPS")
+#   {remetente}    - Nome configurado na conta de e-mail
+#   {data_anterior}- Data do toque anterior (DD/MM) — usada nos follow-ups
+
+# ---------------------------------------------------------------------------
+# TOQUE 1 — E-mail de abertura (variacoes combinadas aleatoriamente por lead)
+# ---------------------------------------------------------------------------
+primeiro_toque:
+  padrao:
+    assuntos:
+      - "Duvida rapida sobre a {empresa}"
+      - "Sobre o contato da {empresa}"
+      - "Pergunta rapida — {empresa} ({municipio})"
+      - "Tentei falar com voces ({empresa})"
+    saudacoes:
+      - "Ola, tudo bem?"
+      - "Bom dia, tudo bem?"
+      - "Ola pessoal da {empresa}, tudo bem?"
+    aberturas:
+      - "Estava pesquisando empresas de {segmento} em {municipio} e passei pelo cadastro da {empresa}."
+      - "Vi o registro da {empresa} aqui em {municipio}-{uf} e fiquei com uma duvida rapida."
+      - "Estava olhando empresas do setor de {segmento} na regiao e encontrei a {empresa}."
+    ganchos:
+      - "Notei um ponto especifico ({diagnostico}) e queria confirmar se voces ja estao cuidando disso internamente."
+      - "Queria saber quem cuida dessa parte por ai — encontrei um detalhe ({diagnostico}) que costuma gerar perda de clientes."
+      - "Voces ja resolveram a questao de {diagnostico} ou isso ainda esta na fila?"
+    fechamentos:
+      - "Se fizer sentido, me responda por aqui mesmo e te passo o resumo em 2 minutos."
+      - "Se nao for com voce, poderia me indicar quem cuida dessa area?"
+      - "Posso te mandar um resumo rapido do que vi?"
+    assinaturas:
+      - "Abraco,\n{remetente}"
+      - "Obrigado,\n{remetente}"
+      - "Fico no aguardo,\n{remetente}"
+
+# Voce pode criar quantas rotas quiser (ex: sem_site, site_com_defeito, decisor_direto)
+# e apontar a coluna `rota` do lead para a rota correspondente.
+
+# ---------------------------------------------------------------------------
+# TOQUE 2 — Follow-up curto no mesmo fio (D+3 dias uteis)
+# ---------------------------------------------------------------------------
+followup_2:
+  blocos:
+    - |
+      Ola, tudo bem?
+
+      Passando so para subir o e-mail que mandei em {data_anterior} sobre a {empresa}.
+      Me avisa com um "ja resolvemos", "ainda esta pendente" ou se devo falar com outra pessoa ai.
+
+      Abraco,
+      {remetente}
+    - |
+      Oi, tudo certo?
+
+      Mandei uma mensagem rapida em {data_anterior} sobre a {empresa}.
+      Chegou a ver? Se nao for o momento, pode me avisar que nao tomo mais seu tempo.
+
+      Obrigado,
+      {remetente}
+    - |
+      Ola!
+
+      Retomando meu contato de {data_anterior} para confirmar se chegou na pessoa certa da {empresa}.
+      Se fizer sentido conversar rapidamente esta semana, e so responder por aqui.
+
+      Abraco,
+      {remetente}
+
+# ---------------------------------------------------------------------------
+# TOQUE 3 — Ultimo toque no mesmo fio (D+8 dias uteis)
+# ---------------------------------------------------------------------------
+followup_3:
+  blocos:
+    - |
+      Ola, tudo bem?
+
+      Ultimo contato por aqui para nao lotar sua caixa. Como nao tive retorno sobre a {empresa}, vou encerrar o acompanhamento por enquanto.
+      Se em algum momento quiser retomar, e so responder este e-mail.
+
+      Sucesso por ai,
+      {remetente}
+    - |
+      Oi, tudo certo?
+
+      Vou fechar meu acompanhamento por aqui para nao incomodar.
+      Caso outra pessoa da {empresa} cuide disso e voce queira me passar o contato, agradeco. Se nao, desejo uma otima semana!
+
+      Abraco,
+      {remetente}

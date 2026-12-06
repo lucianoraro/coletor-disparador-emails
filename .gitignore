@@ -1,0 +1,35 @@
+# Banco de dados e planilhas com dados reais (nunca subir!)
+*.db
+*.sqlite
+*.sqlite3
+*.xlsx
+*.xls
+*.csv
+!*.example.csv
+
+# Credenciais e configuracoes locais
+.env
+.env.*
+configuracao/email_config.json
+configuracao/CONFIG.yaml
+configuracao/mensagens.yaml
+banco/supressao.txt
+
+# Dados brutos baixados (ex: Receita Federal)
+dados/
+estado/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

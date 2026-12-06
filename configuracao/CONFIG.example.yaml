@@ -1,0 +1,73 @@
+# Configuracao da operacao de prospeccao ativa.
+# Copie este arquivo para `configuracao/CONFIG.yaml` e preencha com os dados do seu negocio.
+# O arquivo `CONFIG.yaml` real e ignorado pelo .gitignore para proteger suas informacoes.
+
+empresa: "Sua Empresa"
+produto: "Descreva em 1 frase o produto ou servico principal"
+remetente_nome: "Seu Nome"
+remetente_papel: "Consultor / Fundador"
+idioma_padrao: "pt-BR"
+site: "https://seusite.com.br"
+whatsapp: "" # Opcional: ex. "+55 11 99999-9999"
+
+meta_padrao: "Iniciar uma conversa qualificada a partir de uma lacuna real verificada"
+
+# ---------------------------------------------------------------------------
+# Publico-alvo (ICP)
+# ---------------------------------------------------------------------------
+publico:
+  descricao: "Quem voce quer prospectar (ex: clinicas odontologicas no Sul, industrias B2B, escritorios de contabilidade)"
+  fonte: "Dados Abertos CNPJ / Crawler de sites / CSV proprio"
+  cnaes_alvo:
+    # Divisoes de CNAE (2 primeiros digitos) usadas no coletor da Receita Federal:
+    # 45=Veiculos, 47=Varejo, 55=Alojamento, 56=Alimentacao, 62=TI, 69=Juridico/Contabil,
+    # 71=Engenharia/Arquitetura, 75=Veterinaria, 85=Educacao, 86=Saude, 93=Esporte, 96=Servicos Pessoais
+    - "47"
+    - "56"
+    - "86"
+  fila_principal: "Leads que apresentam a lacuna verificada do seu mercado"
+  lista_de_espera: "Leads sem a lacuna principal agora (guardados por segmento para futuras ofertas)"
+
+# ---------------------------------------------------------------------------
+# Oferta e limites comerciais (para voce e para as skills de IA)
+# ---------------------------------------------------------------------------
+oferta:
+  resumo: "O que esta incluso na entrega e em quanto tempo"
+  preco_no_primeiro_email: false # Regra recomendada: nunca mandar preco frio antes do diagnostico
+  prazo_entrega: "Ex: 10 dias uteis"
+  condicoes_pagamento: "Ex: plano mensal ou anual"
+
+promessas_proibidas:
+  - "Garantir resultado fora do seu controle (ex: 1o lugar no Google)"
+  - "Descontos fora da politica comercial"
+  - "Prazos menores do que a operacao consegue cumprir"
+
+# ---------------------------------------------------------------------------
+# Tom de voz e regras de escrita
+# ---------------------------------------------------------------------------
+voz:
+  pessoa: "primeira pessoa"
+  assinatura: "Seu Nome"
+  tom: "Direto, humano, frase curta, sem jargao corporativo ou papo de marketing"
+  tamanho_primeiro_email: "3 a 5 linhas curtas"
+  variacao_obrigatoria: true # Sempre variar assunto e corpo para evitar filtros de spam
+
+proibicoes_de_escrita:
+  - "Jargoes inflados (sinergia, alavancar, disruptivo, solucao inovadora)"
+  - "Pitch de vendas longo no primeiro contato"
+  - "Links pesados, anexos ou HTML cheio de imagens no e-mail frio"
+  - "Texto identico enviado em massa"
+
+# ---------------------------------------------------------------------------
+# Cadencia e protecao de reputacao do dominio
+# ---------------------------------------------------------------------------
+cadencia:
+  teto_diario_novos: 35       # Maximo de contatos novos por dia
+  teto_diario_followups: 15   # Maximo de follow-ups por dia (saem antes dos novos)
+  intervalo_min_segundos: 120 # Tempo minimo aleatorio entre envios (2 min)
+  intervalo_max_segundos: 240 # Tempo maximo aleatorio entre envios (4 min)
+  janela_horario: "08:30-17:30"
+  dias_uteis_toque_2: 3       # D+3 dias uteis no mesmo fio
+  dias_uteis_toque_3: 8       # D+8 dias uteis (ultimo toque)
+  max_toques: 3
+  trava_bounce_percentual: 5.0 # Se bounces do lote passarem disso, revisar base antes de continuar

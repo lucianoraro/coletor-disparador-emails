@@ -1,0 +1,10 @@
+# Lista de supressao (opt-out).
+# Copie este arquivo para `banco/supressao.txt` e adicione um item por linha.
+# Formatos aceitos: e-mail, dominio, CNPJ (14 digitos) ou telefone com DDD.
+# Opcionalmente, adicione o motivo apos `|`.
+#
+# Exemplos:
+# cliente@exemplo.com.br | cliente_atual
+# concorrente.com.br | concorrente
+# 12345678000199 | pediu_remocao
+# 11999998888 | opt_out

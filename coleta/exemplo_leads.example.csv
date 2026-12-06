@@ -1,0 +1,3 @@
+chave_externa,nome_fantasia,razao_social,nome_contato,segmento,municipio,uf,email,telefone1,site,prioridade,rota,diagnostico
+exemplo-001,Clinica Exemplo,Clinica Exemplo Ltda,Dra. Maria,saude,Florianopolis,SC,contato@clinicaexemplo.com.br,48999990001,https://clinicaexemplo.com.br,A,padrao,"[""sem_ssl""]"
+exemplo-002,Oficina Modelo,Oficina Modelo ME,,servicos automotivos,Curitiba,PR,atendimento@oficinamodelo.com.br,41999990002,,B,padrao,"[""sem_site_inferido""]"

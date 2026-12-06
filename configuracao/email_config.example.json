@@ -1,0 +1,12 @@
+{
+  "provider": "zoho",
+  "smtp_host": "smtp.zoho.com",
+  "smtp_port": 465,
+  "use_ssl": true,
+  "imap_host": "imap.zoho.com",
+  "imap_port": 993,
+  "email_user": "seu-email@seudominio.com.br",
+  "app_password": "COLE_SUA_SENHA_DE_APLICATIVO_AQUI",
+  "sender_name": "Seu Nome",
+  "updated_at": ""
+}
